@@ -1,0 +1,38 @@
+# konfigurasi app di wasmer edge
+# ganti name dan owner sesuai akun wasmer kamu
+kind: wasmer.io/App.v0
+name: crud-uas-nim
+owner: USERNAME_WASMER
+package: .
+
+# database mysql dibuat otomatis oleh wasmer
+capabilities:
+  database:
+    engine: mysql
+
+# folder untuk simpan gambar upload
+volumes:
+  - name: data
+    mount: /data
+
+env:
+  APP_NAME: "Campaign Iklan"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  LOG_CHANNEL: stderr
+  UPLOAD_PATH: /data/uploads
+  VIEW_COMPILED_PATH: /data/views
+
+# jalankan migrate + seeder sebelum deploy
+jobs:
+  - name: migrate
+    trigger: pre-deployment
+    action:
+      execute:
+        command: migrate
+        volumes:
+          - name: data
+            mount: /data
