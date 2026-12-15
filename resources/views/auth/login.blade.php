@@ -33,8 +33,6 @@
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Login</button>
                     </form>
-
-                    <p class="text-muted small mt-3 mb-0">Akun penguji: <b>admin</b> / <b>admin123</b></p>
                     <a href="/" class="small">&larr; Kembali ke beranda</a>
                 </div>
             </div>
