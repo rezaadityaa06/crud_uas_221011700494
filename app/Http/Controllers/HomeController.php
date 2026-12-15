@@ -25,7 +25,14 @@ class HomeController extends Controller
     {
         $campaign = Campaign::findOrFail($id);
 
+        // kalau belum ada gambar, pakai foto default sesuai ID campaign
         if (!$campaign->gambar) {
+            $default = database_path('seeders/images/' . strtolower($campaign->id_campaign) . '.png');
+
+            if (file_exists($default)) {
+                return response()->file($default);
+            }
+
             return response()->file(public_path('images/no-image.png'));
         }
 
