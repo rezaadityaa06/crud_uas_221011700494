@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Campaign;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CampaignController extends Controller
 {
@@ -44,7 +43,9 @@ class CampaignController extends Controller
         ]);
 
         $data = $request->only(['id_campaign', 'nama_produk', 'platform', 'durasi', 'biaya']);
-        $data['gambar'] = $request->file('gambar')->store('campaigns', 'public');
+        // simpan gambar ke database dalam bentuk base64
+        $file = $request->file('gambar');
+        $data['gambar'] = base64_encode(file_get_contents($file->getRealPath()));
 
         Campaign::create($data);
 
@@ -83,10 +84,10 @@ class CampaignController extends Controller
 
         $data = $request->only(['id_campaign', 'nama_produk', 'platform', 'durasi', 'biaya']);
 
-        // kalau upload gambar baru, hapus gambar lama
+        // kalau upload gambar baru, ganti gambar lama
         if ($request->hasFile('gambar')) {
-            Storage::disk('public')->delete($campaign->gambar);
-            $data['gambar'] = $request->file('gambar')->store('campaigns', 'public');
+            $file = $request->file('gambar');
+            $data['gambar'] = base64_encode(file_get_contents($file->getRealPath()));
         }
 
         $campaign->update($data);
@@ -98,7 +99,6 @@ class CampaignController extends Controller
     public function destroy($id)
     {
         $campaign = Campaign::findOrFail($id);
-        Storage::disk('public')->delete($campaign->gambar);
         $campaign->delete();
 
         return redirect()->route('campaigns.index')->with('success', 'Data berhasil dihapus');

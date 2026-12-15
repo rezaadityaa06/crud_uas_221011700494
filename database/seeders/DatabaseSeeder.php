@@ -34,14 +34,13 @@ class DatabaseSeeder extends Seeder
             ['CMP-008', 'Promo Akhir Tahun Fashion', 'Shopee Ads', 10, 2500000],
         ];
 
-        foreach ($data as $d) {
-            // copy gambar contoh ke storage
-            $file = 'campaigns/' . strtolower($d[0]) . '.png';
-            Storage::disk('public')->put($file, file_get_contents(database_path('seeders/images/' . strtolower($d[0]) . '.png')));
+                foreach ($data as $d) {
+            // ambil gambar contoh lalu ubah ke base64
+            $file = database_path('seeders/images/' . strtolower($d[0]) . '.png');
 
             Campaign::create([
                 'id_campaign' => $d[0],
-                'gambar'      => $file,
+                'gambar'      => base64_encode(file_get_contents($file)),
                 'nama_produk' => $d[1],
                 'platform'    => $d[2],
                 'durasi'      => $d[3],

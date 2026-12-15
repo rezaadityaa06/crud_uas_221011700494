@@ -1,8 +1,8 @@
 # konfigurasi app di wasmer edge
 # ganti name dan owner sesuai akun wasmer kamu
 kind: wasmer.io/App.v0
-name: crud-uas-nim
-owner: USERNAME_WASMER
+name: uas-221011700494
+owner: rezaaditya
 package: .
 
 # database mysql dibuat otomatis oleh wasmer
@@ -36,3 +36,4 @@ jobs:
         volumes:
           - name: data
             mount: /data
+app_id: da_2qMIbt8U3Vaa

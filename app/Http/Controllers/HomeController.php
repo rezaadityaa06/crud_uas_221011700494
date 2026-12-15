@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Campaign;
-use Illuminate\Support\Facades\Storage;
 
 class HomeController extends Controller
 {
@@ -21,15 +20,18 @@ class HomeController extends Controller
         return view('detail', compact('campaign'));
     }
 
-    // tampilkan gambar dari folder storage
+    // tampilkan gambar dari database
     public function gambar($id)
     {
         $campaign = Campaign::findOrFail($id);
 
-        if (!$campaign->gambar || !Storage::disk('public')->exists($campaign->gambar)) {
+        if (!$campaign->gambar) {
             return response()->file(public_path('images/no-image.png'));
         }
 
-        return response()->file(Storage::disk('public')->path($campaign->gambar));
+        $isi = base64_decode($campaign->gambar);
+        $tipe = (new \finfo(FILEINFO_MIME_TYPE))->buffer($isi);
+
+        return response($isi)->header('Content-Type', $tipe);
     }
 }

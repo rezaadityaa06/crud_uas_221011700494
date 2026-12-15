@@ -14,7 +14,7 @@
 <body>
     <h2>Laporan Data Campaign Iklan</h2>
     <p>Tanggal cetak: {{ date('d-m-Y') }}</p>
-
+ 
     <table>
         <tr>
             <th>No</th>
@@ -26,18 +26,14 @@
             <th>Biaya</th>
         </tr>
         @foreach ($campaigns as $item)
-        @php
-            // gambar diubah ke base64 supaya bisa tampil di pdf
-            $path = Storage::disk('public')->path($item->gambar);
-            if (!$item->gambar || !file_exists($path)) {
-                $path = public_path('images/no-image.png');
-            }
-            $gambar = 'data:' . mime_content_type($path) . ';base64,' . base64_encode(file_get_contents($path));
-        @endphp
         <tr>
             <td>{{ $loop->iteration }}</td>
             <td>{{ $item->id_campaign }}</td>
-            <td><img src="{{ $gambar }}" width="70"></td>
+            <td>
+                @if ($item->gambar)
+                    <img src="data:image/png;base64,{{ $item->gambar }}" width="70">
+                @endif
+            </td>
             <td>{{ $item->nama_produk }}</td>
             <td>{{ $item->platform }}</td>
             <td>{{ $item->durasi }} hari</td>
@@ -51,3 +47,4 @@
     </table>
 </body>
 </html>
+ 
